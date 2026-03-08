@@ -1,14 +1,30 @@
 let productos = [];
 
+document.getElementById("cargarDatos").addEventListener("click", cargarJSON);
+document.getElementById("mostrarProductos").addEventListener("click", mostrarProductos);
+document.getElementById("agregarProductos").addEventListener("click", agregarProductos);
+document.getElementById("guardarProductos").addEventListener("click", guardarLocal);
+document.getElementById("cargarLocalStorage").addEventListener("click", cargarLocal);
+document.getElementById("infoNavegador").addEventListener("click", infoNavegador);
+document.getElementById("limpiar").addEventListener("click", limpiar);
+
 function cargarJSON() {
     fetch("productos.json")
         .then(respuesta => respuesta.json())
         .then(datos => {
-            productos = datos; 
+            productos = [...productos, ...datos]; 
+            productos.forEach((p, index) => p.id = index + 1);
             document.getElementById("resultado").innerHTML = "Productos cargados desde el archivo JSON";
             console.log("Datos cargados:", productos);
         })
         .catch(error => console.error("Error:", error));
+}
+
+function obtenerSiguienteId() {
+    if (productos.length === 0) return 1;
+    
+    const ids = productos.map(p => p.id);
+    return Math.max(...ids) + 1;
 }
 
 function mostrarProductos() {
@@ -29,7 +45,7 @@ function agregarProductos(){
 
     if(nombre && !isNaN(precio)) {
         let nuevo = {
-            id: productos.length + 1,
+            id: obtenerSiguienteId(),
             nombre: nombre,
             precio: precio
         };
