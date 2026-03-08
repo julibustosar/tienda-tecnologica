@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Tienda Tecnologica</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Bienvenido a Tu Tienda Tecnológica</h1>
+    </header>    
+
+    <div class="menu">
+        <button onclick="cargarJSON()">1. Cargar productos JSON</button>
+        <button onclick="mostrarProductos()">2. Mostrar productos</button>
+        <button onclick="agregarProductos()">3. Agregar productos</button>
+        <button onclick="guardarLocal()">4. Guardar en LocalStorage</button>
+        <button onclick="cargarLocal()">5. Cargar desde LocalStorage</button>
+        <button onclick="infoNavegador()">6. Información del navegador</button>
+        <button onclick="limpiar()">7. Limpiar lista</button>
+    </div>
+
+    <div id="resultado"></div>
+</body>
+</html>
